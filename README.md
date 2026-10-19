@@ -1,5 +1,13 @@
 # weather-dashboard-djdcybersecurity
 
+[![Status: clean-room rebuild](https://img.shields.io/badge/status-clean--room%20rebuild-orange)](https://github.com/CloudWizardBoricua) [![Course: SDI-5233](https://img.shields.io/badge/course-SDI-5233-1f6feb)](https://github.com/CloudWizardBoricua) [![Language: Python](https://img.shields.io/badge/language-Python-6f42c1)](https://github.com/CloudWizardBoricua)
+
+> [!WARNING]
+> 🚧 This is a clean-room rebuild. The original Git history, tags, encrypted workflows, and implementation behavior were not recovered.
+
+> [!NOTE]
+> ✅ Confirmed facts come from preserved archive paths and fixtures. ⚠️ Purpose, contracts, and examples marked as inferred must be validated during rebuilding.
+
 ## Project overview
 
 **Course:** Process Automation (SDI 5233)  
@@ -45,9 +53,50 @@ The following paths are present as placeholders or supporting documentation:
 
 - `.gitignore`
 - `mycodeforassignment.py`
+- `pyproject.toml`
+- `src/weather_core.py`
+- `tests/test_weather_core.py`
 - `weather_dashboard.py`
 
 Use this inventory as a starting point, not as proof that the old behavior has been recovered.
+
+## Input and output contract
+
+| Stage | Contract |
+|---|---|
+| Input | Documented command-line, file, or fixture input |
+| Processing | Validate boundaries, apply core logic, and record failures |
+| Output | Deterministic output, report, or explicit exit status |
+
+The contract is a proposed rebuild boundary. Update it when a real implementation and fixtures establish behavior.
+
+## Project flow
+
+```mermaid
+flowchart LR
+    Location[Location input] --> API[Weather API adapter]
+    API --> Normalize[Normalize response]
+    Normalize --> Cache[Optional cache]
+    Cache --> Dashboard[Dashboard output]
+```
+
+## Terminal illustration
+
+```console
+$ python weather_dashboard.py --location "Norman, OK" --offline-fixture
+LOCATION: Norman, OK
+SOURCE: deterministic fixture
+```
+
+The terminal block is an illustrative, deterministic example for the proposed contract; it does not claim that the placeholder code already produces this output.
+
+## Testing and linting
+
+```console
+python -m pytest -q
+```
+
+Tests should remain offline by default. Network, model, packet-capture, account-management, and media-player integrations belong behind explicit adapters and fixtures.
 
 ## Suggested architecture
 
