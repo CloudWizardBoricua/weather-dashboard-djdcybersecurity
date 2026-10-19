@@ -1,0 +1,12 @@
+ORIGINAL PROJECT STRUCTURE
+==========================
+
+Source archive: C:\Users\kinge\Documents\Daren Digital Archive\01_Academic_and_Research\Coursework\SDI Master File\SDI 5233 Process Automation\Projects\Weather Dashboard Project\weather-dashboard-djdcybersecurity-main.zip
+Course: Process Automation
+Generated: 2026-10-18
+
+This is a structure-only inventory. Original implementation contents were not copied.
+
+Meaningful paths found in the archive:
+- mycodeforassignment.py
+- weather_dashboard.py
