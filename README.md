@@ -35,7 +35,7 @@ The archive itself remains untouched. The implementation contents were not copie
 - Generated environments, package caches, binaries, media, captures, and secret-prone files were omitted.
 - `ORIGINAL_STRUCTURE.txt` records the meaningful paths found in the source archive.
 - `.gitignore` excludes common local environments, caches, build output, and secrets.
-- No active GitHub Actions workflow is present in this skeleton.
+- `.github/workflows/ci.yml` runs offline pytest checks on Python 3.10 and 3.13 for pull requests to `main`, pushes to `main`, and manual dispatch.
 
 ## Intended outcomes
 
@@ -56,6 +56,7 @@ The following paths are present as placeholders or supporting documentation:
 - `pyproject.toml`
 - `src/weather_core.py`
 - `tests/test_weather_core.py`
+- `.github/workflows/ci.yml`
 - `weather_dashboard.py`
 
 Use this inventory as a starting point, not as proof that the old behavior has been recovered.
@@ -93,8 +94,11 @@ The terminal block is an illustrative, deterministic example for the proposed co
 ## Testing and linting
 
 ```console
+python -m pip install ".[test]"
 python -m pytest -q
 ```
+
+GitHub Actions uses Ubuntu 24.04, a read-only token, and actions pinned to commit SHAs. Tests use the mock weather provider and require no weather API credentials or network calls. Dependency installation requires package-index access.
 
 Tests should remain offline by default. Network, model, packet-capture, account-management, and media-player integrations belong behind explicit adapters and fixtures.
 
@@ -131,20 +135,20 @@ Keep the first implementation small, then separate responsibilities as behavior 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-# Add reviewed dependencies only after identifying the rebuilt requirements.
+python -m pip install ".[test]"
 ```
 
-Add exact dependency installation commands here once they are verified. Do not commit a virtual environment, API key, personal transcript, packet capture, or generated media collection.
+The `test` extra installs pytest. Do not commit a virtual environment, API key, personal transcript, packet capture, or generated media collection.
 
 ## Development workflow
 
-1. Create a short issue or task describing one behavior.
+1. Create a short issue or task describing one behavior and a topic branch for the change.
 2. Implement the smallest testable change.
 3. Run the local test and lint commands.
 4. Review the diff for secrets, accidental data, and generated files.
 5. Commit with a focused message.
-6. Push to `main` only after the local checks pass.
-7. Re-enable GitHub Actions only when the workflow has a real trigger, jobs, permissions, and tests.
+6. Push the topic branch and open a pull request targeting `main`.
+7. Review the change and merge after the CI checks pass.
 
 ## Validation checklist
 
