@@ -3,24 +3,7 @@
 
 ## Project overview
 
-**Course:** Process Automation (SDI 5233)  
-**Recovery status:** Clean-room rebuild skeleton  
-**Generated:** 2026-10-18  
-**Primary profile:** Python
 
-### What this project is
-
-A Python weather-dashboard exercise that retrieves, transforms, and presents weather information.
-
-The repository was reconstructed after the original GitHub account was deleted. This README is intentionally detailed, but it distinguishes evidence from assumptions: the project focus above is inferred from the archived repository name and preserved paths, not from the lost implementation history.
-
-### Recovery source
-
-The original archive was:
-
-`C:\Users\kinge\Documents\Daren Digital Archive\01_Academic_and_Research\Coursework\SDI Master File\SDI 5233 Process Automation\Projects\Weather Dashboard Project\weather-dashboard-djdcybersecurity-main.zip`
-
-The archive itself remains untouched. The implementation contents were not copied into this repository. Placeholder files preserve useful names and layout so the project can be rebuilt deliberately.
 
 ## Current repository state
 
