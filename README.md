@@ -1,197 +1,181 @@
-# weather-dashboard-djdcybersecurity
+# Weather Intelligence Dashboard
 
+A Python-based weather intelligence application designed to collect, process, analyze, and visualize weather data through a modular and scalable software architecture.
 
-## Project overview
+The project focuses on external API integration, data normalization, interactive dashboards, software reliability, and automated testing.
 
+## Project Status
 
+**Under active redevelopment**
 
-## Current repository state
+The original project is being rebuilt into a modern weather intelligence platform with improved architecture, security, usability, and maintainability.
 
-- The first commit is a clean rebuild baseline, not a recovered implementation.
-- Generated environments, package caches, binaries, media, captures, and secret-prone files were omitted.
-- `ORIGINAL_STRUCTURE.txt` records the meaningful paths found in the source archive.
-- `.gitignore` excludes common local environments, caches, build output, and secrets.
-- `.github/workflows/ci.yml` runs offline pytest checks on Python 3.10 and 3.13 for pull requests to `main`, pushes to `main`, and manual dispatch.
+## Planned Features
 
-## Intended outcomes
+- Real-time weather data retrieval
+- Location-based weather searches
+- Current temperature and weather conditions
+- Hourly and seven-day forecasts
+- Humidity, wind speed, and atmospheric pressure monitoring
+- Interactive weather charts
+- Severe weather alerts
+- Historical weather analysis
+- Automatic data refresh
+- Local caching and offline demonstration mode
+- Responsive dashboard interface
+- Automated testing and error handling
 
-Before writing implementation code, define these outcomes in project-specific language:
+## Technology Stack
 
-1. Describe the user or operator who runs the project.
-2. State the input, the transformation or decision, and the expected output.
-3. Define success cases, invalid input behavior, and failure recovery.
-4. Identify what must be deterministic and what may depend on an external service.
-5. Decide whether this is a teaching exercise, a reusable tool, or a production candidate.
-
-## Preserved layout
-
-The following paths are present as placeholders or supporting documentation:
-
-- `.gitignore`
-- `mycodeforassignment.py`
-- `pyproject.toml`
-- `src/weather_core.py`
-- `tests/test_weather_core.py`
-- `.github/workflows/ci.yml`
-- `weather_dashboard.py`
-
-Use this inventory as a starting point, not as proof that the old behavior has been recovered.
-
-## Input and output contract
-
-| Stage | Contract |
+| Technology | Purpose |
 |---|---|
-| Input | Documented command-line, file, or fixture input |
-| Processing | Validate boundaries, apply core logic, and record failures |
-| Output | Deterministic output, report, or explicit exit status |
+| Python | Application development |
+| FastAPI | Backend API services |
+| Streamlit | Interactive dashboard |
+| Plotly | Data visualization |
+| Open-Meteo | Proposed weather data provider |
+| SQLite | Local data storage and caching |
+| Pydantic | Data validation |
+| HTTPX | External API integration |
+| Pytest | Automated testing |
+| Ruff | Code quality and linting |
+| Docker | Application containerization |
+| GitHub Actions | Continuous integration |
 
-The contract is a proposed rebuild boundary. Update it when a real implementation and fixtures establish behavior.
-
-## Project flow
+## System Architecture
 
 ```mermaid
-flowchart LR
-    Location[Location input] --> API[Weather API adapter]
-    API --> Normalize[Normalize response]
-    Normalize --> Cache[Optional cache]
-    Cache --> Dashboard[Dashboard output]
+flowchart TD
+    A[User Interface] --> B[Application API]
+    B --> C[Weather Service]
+    C --> D[External Weather Provider]
+    D --> E[Data Validation]
+    E --> F[Weather Processing]
+    F --> G[SQLite Cache]
+    F --> H[Analytics Engine]
+    G --> I[Weather Dashboard]
+    H --> I
+    I --> J[Charts and Forecasts]
 ```
 
-## Terminal illustration
+The proposed architecture separates the user interface, application logic, external services, and data storage to improve maintainability, reliability, and future scalability.
 
-```console
-$ python weather_dashboard.py --location "Norman, OK" --offline-fixture
-LOCATION: Norman, OK
-SOURCE: deterministic fixture
+## Proposed Repository Structure
+
+```text
+weather-intelligence-dashboard/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── app/
+│   ├── api/
+│   ├── core/
+│   ├── models/
+│   ├── providers/
+│   ├── services/
+│   └── dashboard/
+├── assets/
+├── config/
+├── data/
+├── docs/
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── fixtures/
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── pyproject.toml
+└── README.md
 ```
 
-The terminal block is an illustrative, deterministic example for the proposed contract; it does not claim that the placeholder code already produces this output.
+## Dashboard Modules
 
-## Testing and linting
+### Current Weather
 
-```console
-python -m pip install ".[test]"
-python -m pytest -q
-```
+Display current weather conditions, temperature, humidity, atmospheric pressure, and wind information for a selected location.
 
-GitHub Actions uses Ubuntu 24.04, a read-only token, and actions pinned to commit SHAs. Tests use the mock weather provider and require no weather API credentials or network calls. Dependency installation requires package-index access.
+### Weather Forecasting
 
-Tests should remain offline by default. Network, model, packet-capture, account-management, and media-player integrations belong behind explicit adapters and fixtures.
+Present hourly and daily forecasts through interactive charts and readable weather summaries.
 
-## Suggested architecture
+### Weather Analytics
 
-Keep the first implementation small, then separate responsibilities as behavior becomes clear:
+Analyze historical weather patterns, temperature trends, precipitation, and environmental conditions.
 
-### 1. Interface layer
+### Weather Alerts
 
-- Parse command-line arguments or incoming requests.
-- Print user-facing output and actionable errors.
-- Keep prompts, formatting, and exit codes separate from business logic.
+Display available weather advisories and severe weather notifications from supported data providers.
 
-### 2. Core logic
+## Engineering Objectives
 
-- Implement the project’s primary transformation or decision.
-- Accept explicit inputs and return structured results.
-- Avoid filesystem, network, or provider-specific calls inside pure logic when possible.
+- Design modular and reusable software components.
+- Integrate external services through standardized interfaces.
+- Implement secure configuration and credential management.
+- Validate incoming data and handle service failures.
+- Maintain deterministic offline testing capabilities.
+- Automate software validation through CI/CD.
+- Support reproducible deployment through containerization.
 
-### 3. Adapters
+## Development Roadmap
 
-- Isolate files, APIs, shell commands, model providers, packet captures, or external services.
-- Validate data at the boundary.
-- Make adapters replaceable so local tests do not require live services.
+### Phase 1 — Application Foundation
 
-### 4. Tests and fixtures
+- [ ] Rebuild the Python application.
+- [ ] Implement a modular architecture.
+- [ ] Integrate a weather API.
+- [ ] Establish automated unit tests.
 
-- Add a fast unit-test layer for core behavior.
-- Add representative fixtures for normal, empty, malformed, and large inputs.
-- Add a small integration test only after the local behavior is stable.
+### Phase 2 — Dashboard Development
 
-## Local setup
+- [ ] Build an interactive dashboard.
+- [ ] Implement location-based searches.
+- [ ] Add weather forecast visualization.
+- [ ] Implement responsive interface components.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install ".[test]"
-```
+### Phase 3 — Analytics and Reliability
 
-The `test` extra installs pytest. Do not commit a virtual environment, API key, personal transcript, packet capture, or generated media collection.
+- [ ] Implement historical weather analysis.
+- [ ] Add local caching.
+- [ ] Implement structured logging.
+- [ ] Add API timeouts and retry handling.
 
-## Development workflow
+### Phase 4 — Deployment
 
-1. Create a short issue or task describing one behavior and a topic branch for the change.
-2. Implement the smallest testable change.
-3. Run the local test and lint commands.
-4. Review the diff for secrets, accidental data, and generated files.
-5. Commit with a focused message.
-6. Push the topic branch and open a pull request targeting `main`.
-7. Review the change and merge after the CI checks pass.
+- [ ] Containerize the application.
+- [ ] Configure GitHub Actions.
+- [ ] Implement integration tests.
+- [ ] Publish deployment documentation.
 
-## Validation checklist
+## Security and Reliability
 
-- [ ] A new user can explain the project from this README.
-- [ ] Installation works on a clean machine.
-- [ ] A documented example runs successfully.
-- [ ] Normal, empty, malformed, and failure cases have tests.
-- [ ] External services can be replaced by fixtures or mocks.
-- [ ] Configuration is documented without exposing secrets.
-- [ ] Logs and output avoid personal or sensitive data.
-- [ ] The repository does not contain a virtual environment or build cache.
-- [ ] The README matches the current implementation.
+The application is designed around secure software development practices, including:
 
-## Scalable future changes
+- Environment-based configuration
+- Input validation
+- External API timeout handling
+- Dependency management
+- Least-privilege CI/CD permissions
+- Secure error handling
+- Offline testing with deterministic fixtures
 
-This section is the project’s forward-looking improvement plan. Keep it updated as the rebuild becomes more complete.
+## Project Purpose
 
-### Near term: make the baseline reliable
+This project serves as a practical software engineering initiative demonstrating full-stack development, API integration, data analytics, software architecture, automation, and modern deployment practices.
 
-- Replace every placeholder with a small, tested implementation.
-- Add a clear command or entry point and document its examples.
-- Add input validation and stable error messages.
-- Add a minimal test fixture set and a repeatable local test command.
-- Record assumptions, limitations, and decisions in `docs/decisions/`.
+## Author
 
-### Mid term: make change safer
+**Daren Diaz**
 
-- Split core logic from I/O and provider adapters.
-- Add typed or schema-validated data at boundaries.
-- Add structured logging with configurable verbosity.
-- Add deterministic fixtures for external APIs, files, and model calls.
-- Add CI for formatting, linting, tests, and dependency checks.
-- Pin action versions and use least-privilege workflow permissions.
+Software Development & Integration | Systems Engineering | Application Development
 
-### Long term: make the system scalable
+University of Oklahoma  
+Gallogly College of Engineering
 
-- Introduce a stable internal API between interface, core, and adapters.
-- Add configuration profiles for local, test, and production environments.
-- Add idempotency, retry policy, timeouts, and rate-limit handling where external services exist.
-- Add metrics for throughput, latency, failures, and resource use.
-- Add a migration/versioning plan for stored data and output formats.
-- Add a documented release process with signed commits or tags only when signing keys are available.
-- Consider a queue, worker, or batch architecture only after measurements show the need.
+## License
 
-### Scalability guardrails
-
-- Prefer small modules with one reason to change.
-- Keep secrets in GitHub or environment secret stores, never in source files.
-- Keep large artifacts outside Git unless they are essential and intentionally versioned.
-- Make tests fast enough to run on every pull request.
-- Treat backwards compatibility as an explicit decision, not an accidental promise.
-
-## Security and privacy
-
-- Never commit API keys, passwords, private keys, tokens, or real patient/user data.
-- Use `.env.example` for names of required settings without real values.
-- Review generated logs, reports, transcripts, captures, and metadata before publishing.
-- Use least-privilege tokens and read-only defaults where possible.
-- If a secret is ever committed, rotate it immediately; deleting the file alone is not sufficient.
-
-## Contribution notes
-
-For each change, explain the behavior changed, the test added, and any operational impact. Keep commits small enough to review and update this README when the architecture or setup changes.
-
-## License and attribution
-
-No license was recovered from the archived skeleton. Choose and add a license before accepting outside contributions or distributing the project.
+License selection pending.
 
 ## Rebuild history
 
