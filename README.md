@@ -4,59 +4,6 @@
 ## Project overview
 
 
-
-## Current repository state
-
-- The first commit is a clean rebuild baseline, not a recovered implementation.
-- Generated environments, package caches, binaries, media, captures, and secret-prone files were omitted.
-- `ORIGINAL_STRUCTURE.txt` records the meaningful paths found in the source archive.
-- `.gitignore` excludes common local environments, caches, build output, and secrets.
-- `.github/workflows/ci.yml` runs offline pytest checks on Python 3.10 and 3.13 for pull requests to `main`, pushes to `main`, and manual dispatch.
-
-## Intended outcomes
-
-Before writing implementation code, define these outcomes in project-specific language:
-
-1. Describe the user or operator who runs the project.
-2. State the input, the transformation or decision, and the expected output.
-3. Define success cases, invalid input behavior, and failure recovery.
-4. Identify what must be deterministic and what may depend on an external service.
-5. Decide whether this is a teaching exercise, a reusable tool, or a production candidate.
-
-## Preserved layout
-
-The following paths are present as placeholders or supporting documentation:
-
-- `.gitignore`
-- `mycodeforassignment.py`
-- `pyproject.toml`
-- `src/weather_core.py`
-- `tests/test_weather_core.py`
-- `.github/workflows/ci.yml`
-- `weather_dashboard.py`
-
-Use this inventory as a starting point, not as proof that the old behavior has been recovered.
-
-## Input and output contract
-
-| Stage | Contract |
-|---|---|
-| Input | Documented command-line, file, or fixture input |
-| Processing | Validate boundaries, apply core logic, and record failures |
-| Output | Deterministic output, report, or explicit exit status |
-
-The contract is a proposed rebuild boundary. Update it when a real implementation and fixtures establish behavior.
-
-## Project flow
-
-```mermaid
-flowchart LR
-    Location[Location input] --> API[Weather API adapter]
-    API --> Normalize[Normalize response]
-    Normalize --> Cache[Optional cache]
-    Cache --> Dashboard[Dashboard output]
-```
-
 ## Terminal illustration
 
 ```console
