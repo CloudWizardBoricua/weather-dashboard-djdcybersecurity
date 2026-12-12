@@ -1,12 +1,5 @@
 # weather-dashboard-djdcybersecurity
 
-[![Status: clean-room rebuild](https://img.shields.io/badge/status-clean--room%20rebuild-orange)](https://github.com/CloudWizardBoricua) [![Course: SDI-5233](https://img.shields.io/badge/course-SDI-5233-1f6feb)](https://github.com/CloudWizardBoricua) [![Language: Python](https://img.shields.io/badge/language-Python-6f42c1)](https://github.com/CloudWizardBoricua)
-
-> [!WARNING]
-> 🚧 This is a clean-room rebuild. The original Git history, tags, encrypted workflows, and implementation behavior were not recovered.
-
-> [!NOTE]
-> ✅ Confirmed facts come from preserved archive paths and fixtures. ⚠️ Purpose, contracts, and examples marked as inferred must be validated during rebuilding.
 
 ## Project overview
 
